@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Lab 1 — Команди CLI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <span class="logo">DockerLab</span>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="commands.html" class="active">Команди CLI</a></li>
+                <li><a href="about.html">Про проєкт</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Базові команди Docker CLI</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Команда</th>
+                        <th>Призначення</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>docker pull nginx</code></td>
+                        <td>Завантаження офіційного образу Nginx із Docker Hub</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker ps -a</code></td>
+                        <td>Перегляд списку всіх створених контейнерів</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker stop &lt;name&gt;</code></td>
+                        <td>Коректна зупинка запущеного контейнера</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker rm &lt;name&gt;</code></td>
+                        <td>Видалення зупиненого контейнера</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
