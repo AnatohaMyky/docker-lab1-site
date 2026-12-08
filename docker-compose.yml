@@ -1,0 +1,10 @@
+services:
+  fedora-site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fedora-site:1.0
+    container_name: fedora-compose-web
+    ports:
+      - "8082:80"
+    restart: unless-stopped
