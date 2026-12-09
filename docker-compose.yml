@@ -7,4 +7,31 @@ services:
     container_name: fedora-compose-web
     ports:
       - "8082:80"
+    depends_on:
+      - fedora-db
+    networks:
+      - fedora-net
     restart: unless-stopped
+
+  fedora-db:
+    image: postgres:16-alpine
+    container_name: fedora-compose-db
+    environment:
+      POSTGRES_DB: fedora_db
+      POSTGRES_USER: fedora_user
+      POSTGRES_PASSWORD: fedora_pass
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - fedora-net
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+networks:
+  fedora-net:
+    driver: bridge
